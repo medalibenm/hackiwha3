@@ -106,8 +106,39 @@ export default function OpportunityDetailPage({
   }
   if (!opp) {
     return (
-      <div className="center-screen">
-        <span className="spinner dark" aria-label="Loading" />
+      <div>
+        <Link href="/opportunities" className="back-link">← Back to opportunities</Link>
+        <div className="scanning" role="status" aria-live="polite">
+          <span className="radar-sweep" aria-hidden="true" />
+          <span>
+            Loading opportunity<span className="dots" />
+          </span>
+        </div>
+        <div aria-hidden="true">
+          <div className="skel-card" style={{ marginBottom: 20, border: "none", background: "transparent", padding: "0 0 6px" }}>
+            <div className="skel-line skel-title" style={{ width: "55%", height: 26 }} />
+            <div className="skel-line skel-excerpt" style={{ width: "80%" }} />
+          </div>
+          <div className="detail-grid">
+            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+              <div className="skel-card" style={{ height: 380 }}>
+                <div className="skel-line skel-title" style={{ width: "35%" }} />
+                <div className="skel-ring" style={{ width: 200, height: 200, margin: "30px auto" }} />
+              </div>
+              <div className="skel-card">
+                <div className="skel-line skel-title" style={{ width: "40%" }} />
+                <div className="skel-line skel-excerpt" style={{ width: "90%" }} />
+                <div className="skel-line skel-excerpt" style={{ width: "70%" }} />
+              </div>
+            </div>
+            <div className="skel-card" style={{ height: 280 }}>
+              <div className="skel-line skel-title" style={{ width: "50%" }} />
+              <div className="skel-line skel-excerpt" style={{ width: "85%" }} />
+              <div className="skel-line skel-excerpt" style={{ width: "75%" }} />
+              <div className="skel-line skel-excerpt" style={{ width: "80%" }} />
+            </div>
+          </div>
+        </div>
       </div>
     );
   }

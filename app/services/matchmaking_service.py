@@ -101,6 +101,27 @@ async def _create_opportunity_for(
     )
 
 
+async def _try_create_opportunity(
+    db: AsyncSession, event: Event, brand: Brand, similarities: dict[str, float], composite: float
+) -> Opportunity | None:
+    """Creates and commits a single opportunity immediately, isolated from the
+    rest of the batch. If the reasoning agent fails for this one candidate
+    (e.g. both Groq and Mistral exhausted), rolls back just this attempt,
+    logs it, and returns None — instead of a single failure silently
+    discarding every opportunity already committed earlier in the same run,
+    or aborting the remaining candidates in the batch."""
+    try:
+        opportunity = await _create_opportunity_for(db, event, brand, similarities, composite)
+        await db.commit()
+        return opportunity
+    except Exception:
+        await db.rollback()
+        logger.exception(
+            "matchmaking.candidate_failed", event_id=str(event.id), brand_id=str(brand.id)
+        )
+        return None
+
+
 async def match_event_to_brands(db: AsyncSession, event_id: uuid.UUID) -> list[Opportunity]:
     """For every active brand, score the event against it on 5 axes; create an
     Opportunity (and publish 'opportunity.created') only for brands whose
@@ -122,10 +143,9 @@ async def match_event_to_brands(db: AsyncSession, event_id: uuid.UUID) -> list[O
         if composite < threshold:
             continue
 
-        opportunity = await _create_opportunity_for(db, event, brand, similarities, composite)
-        created.append(opportunity)
-
-    await db.commit()
+        opportunity = await _try_create_opportunity(db, event, brand, similarities, composite)
+        if opportunity is not None:
+            created.append(opportunity)
 
     logger.info("matchmaking.completed", event_id=str(event.id), opportunities_created=len(created))
     for opportunity in created:
@@ -163,10 +183,9 @@ async def match_brand_to_recent_events(
         if composite < threshold:
             continue
 
-        opportunity = await _create_opportunity_for(db, event, brand, similarities, composite)
-        created.append(opportunity)
-
-    await db.commit()
+        opportunity = await _try_create_opportunity(db, event, brand, similarities, composite)
+        if opportunity is not None:
+            created.append(opportunity)
 
     logger.info("backfill.completed", brand_id=str(brand.id), opportunities_created=len(created))
     for opportunity in created:

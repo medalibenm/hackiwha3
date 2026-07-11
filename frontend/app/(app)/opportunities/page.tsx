@@ -73,10 +73,27 @@ export default function OpportunitiesPage() {
       {error && <div className="form-error">{error}</div>}
 
       {loading ? (
-        <div className="opp-list">
-          <div className="skeleton" />
-          <div className="skeleton" />
-          <div className="skeleton" />
+        <div>
+          <div className="scanning" role="status" aria-live="polite">
+            <span className="radar-sweep" aria-hidden="true" />
+            <span>
+              Scanning for matches<span className="dots" />
+            </span>
+          </div>
+          <div className="opp-list" aria-hidden="true">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="skel-card">
+                <div className="skel-pill" />
+                <div className="skel-line skel-title" style={{ width: `${60 - i * 7}%` }} />
+                <div className="skel-line skel-excerpt" style={{ width: `${85 - i * 5}%` }} />
+                <div className="skel-bottom">
+                  <div className="skel-ring" />
+                  <div className="skel-stat" />
+                  <div className="skel-stat" />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       ) : data && data.items.length === 0 ? (
         <div className="empty-state">
@@ -95,11 +112,12 @@ export default function OpportunitiesPage() {
       ) : data ? (
         <>
           <div className="opp-list">
-            {data.items.map((opp) => (
+            {data.items.map((opp, i) => (
               <Link
                 key={opp.id}
                 href={`/opportunities/${opp.id}`}
-                className={`opp-card ${opp.status === "DISMISSED" ? "dismissed" : ""}`}
+                className={`opp-card enter ${opp.status === "DISMISSED" ? "dismissed" : ""}`}
+                style={{ "--enter-delay": `${Math.min(i, 8) * 60}ms` } as React.CSSProperties}
               >
                 <div className="opp-card-top">
                   <div style={{ minWidth: 0 }}>

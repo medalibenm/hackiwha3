@@ -312,9 +312,82 @@ input, textarea, select { font-family: var(--sans); color: var(--ink); }
 .empty-state h3 { font-family: var(--serif); font-size: 1.3rem; margin: 16px 0 8px; }
 .empty-state p { color: var(--ink-dim); max-width: 42ch; margin: 0 auto; font-size: 0.92rem; }
 
-.skeleton { border-radius: 12px; background: var(--surface-2); animation: pulse 1.4s ease-in-out infinite; height: 130px; }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
-@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+/* loading: scanning indicator + skeleton cards that mirror the real card layout */
+.scanning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-dim);
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+}
+.radar-sweep {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+.radar-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, transparent 0deg 300deg, var(--accent-tint) 330deg, var(--accent) 360deg);
+  animation: sweep 1.6s linear infinite;
+}
+.radar-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+@keyframes sweep { to { transform: rotate(360deg); } }
+.scanning .dots::after {
+  content: "";
+  animation: dots 1.5s steps(4, end) infinite;
+}
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+.skel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.skel-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+.skel-line { border-radius: 6px; background: var(--surface-2); }
+.skel-title { height: 18px; width: 60%; margin-bottom: 10px; }
+.skel-excerpt { height: 12px; width: 85%; margin-bottom: 20px; }
+.skel-pill { height: 20px; width: 72px; border-radius: 20px; position: absolute; top: 20px; right: 24px; background: var(--surface-2); }
+.skel-bottom { display: flex; align-items: center; gap: 22px; }
+.skel-ring { width: 52px; height: 52px; border-radius: 50%; background: var(--surface-2); flex: none; }
+.skel-stat { height: 26px; width: 70px; border-radius: 6px; background: var(--surface-2); }
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+.opp-card.enter {
+  animation: card-in 0.4s ease-out both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel-card::after, .radar-sweep::before, .scanning .dots::after { animation: none; }
+  .opp-card.enter { animation: none; }
+}
 
 /* ---------- opportunity detail ---------- */
 .detail-head { margin-bottom: 26px; }

@@ -26,7 +26,13 @@ class Settings(BaseSettings):
 
     currents_categories: str = "business,technology"
     clustering_similarity_threshold: float = 0.85
-    matchmaking_composite_threshold: float = 0.5
+    # 0.5 was tuned against the test suite's synthetic (orthogonal-by-construction)
+    # embeddings. Real Mistral embeddings have a much higher baseline cosine
+    # similarity between unrelated professional-English text (commonly 0.6-0.85),
+    # so 0.5 lets nearly everything through. 0.75 was empirically the point that
+    # cleanly separated genuine topical matches from noise against real data —
+    # revisit if the embedding model or axis wording changes meaningfully.
+    matchmaking_composite_threshold: float = 0.75
 
     @property
     def cors_origins_list(self) -> list[str]:
