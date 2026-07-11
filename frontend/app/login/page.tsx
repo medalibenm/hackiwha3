@@ -33,11 +33,18 @@ export default function LoginPage() {
         <span className="wordmark">
           TrendSync AI<span className="dot">.</span>
         </span>
-        <h1>See the trends that matter to your brand — before your competitors do.</h1>
+        <h1>
+          See the trends that matter to your brand — <em>before your competitors do.</em>
+        </h1>
+        <p className="hero-sub">
+          AI-matched marketing opportunities from live news, scored against your brand&apos;s
+          identity, values, audience, industry, and voice.
+        </p>
       </div>
       <div className="auth-panel">
         <div className="auth-card">
           <h2>Welcome back</h2>
+          <p className="sub">Log in to your workspace.</p>
           {error && <div className="form-error">{error}</div>}
           <form onSubmit={handleSubmit}>
             <div className="field">

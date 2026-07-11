@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+frontend/
+frontend/node_modules/
+frontend/.next/
+.coverage
+*.egg-info/
+celerybeat-schedule*

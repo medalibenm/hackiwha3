@@ -1,11 +1,9 @@
 import type {
   BrandCreate,
   BrandOut,
-  CostReport,
   OpportunityDetailOut,
   OpportunityListOut,
   OpportunityStatus,
-  Stats,
   TokenOut,
 } from "./types";
 
@@ -138,14 +136,4 @@ export function getMyBrand(): Promise<BrandOut> {
 
 export function updateMyBrand(changes: Partial<BrandCreate>): Promise<BrandOut> {
   return apiFetch("/brands/me", { method: "PATCH", body: JSON.stringify(changes) });
-}
-
-/* ---------- admin ---------- */
-
-export function getStats(): Promise<Stats> {
-  return apiFetch("/admin/stats");
-}
-
-export function getCostReport(windowDays: number): Promise<CostReport> {
-  return apiFetch(`/admin/cost-report?window_days=${windowDays}`);
 }

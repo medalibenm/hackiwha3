@@ -91,15 +91,3 @@ export interface OpportunityListOut {
   skip: number;
   limit: number;
 }
-
-export interface Stats {
-  total_events: number;
-  total_opportunities: number;
-  active_brands: number;
-}
-
-export interface CostReport {
-  window_days: number;
-  by_provider: Record<string, { calls: number; tokens_in: number; tokens_out: number; cost_estimate: number }>;
-  fallback_rate_percent: number;
-}

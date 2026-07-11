@@ -9,13 +9,11 @@ import type { BrandOut } from "@/lib/types";
 const NAV = [
   { href: "/opportunities", label: "Opportunities", icon: "◎" },
   { href: "/brand", label: "Brand Profile", icon: "▣" },
-  { href: "/insights", label: "Insights", icon: "▤" },
 ];
 
 const TITLES: Record<string, string> = {
   "/opportunities": "Opportunities",
   "/brand": "Brand Profile",
-  "/insights": "Insights",
 };
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
